@@ -4,26 +4,22 @@ Compile-time dependency injection for Dart and Flutter, similar to Dagger.
 
 ## Installation
 
-As there’s no package in official repository, we have to install it manually. I prefer to do it as a git submodule, so I’m creating a folder `injection` in my project source directory and running the following command from this directory:
-
-```
-git submodule add https://github.com/google/inject.dart
-```
-
-And now we can set it up by adding following lines into `pubspec.yaml`:
+As there’s no package in official repository, we have to install it manually. I prefer to do it as a git package, so I’m going to define its dependencies in `pubspec.yaml` file
 
 ```
 dependencies:
-  // other dependencies here
   inject:
-    path: ./injection/inject.dart/package/inject
+    git:
+      url: https://github.com/google/inject.dart.git
+      path: package/inject
 
 dev_dependencies:
-  // other dev_dependencies here
-  build_runner: ^1.0.0
-  inject_generator:
-    path: ./injection/inject.dart/package/inject_generator
+  build_runner: ^1.3.0
 
+  inject_generator:
+    git:
+      url: https://github.com/google/inject.dart.git
+      path: package/inject_generator
 ```
 
 ## Usage
