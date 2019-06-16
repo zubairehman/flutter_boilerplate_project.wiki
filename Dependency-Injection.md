@@ -155,7 +155,7 @@ void main() async {
 As `inject` works with code generation, we need to use build runner to generate the required code. We can use this command:
 
 ```
-flutter packages pub run build_runner build
+flutter packages pub run build_runner build delete-conflicting-outputs
 ```
 
 or `watch` command in order to keep the source code synced automatically:
